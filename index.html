@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dubai Beach Yoga & Healing — Sunrise sessions on Jumeirah sand</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sand:#F7F0E4;
+    --sand-dim:#EFE5D2;
+    --ink:#12292C;
+    --deep:#1B3A3E;
+    --coral:#E0714F;
+    --coral-dim:#F0BFA8;
+    --gold:#C9A876;
+    --line:rgba(18,41,44,0.14);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--sand);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3, .display{
+    font-family:'Fraunces', serif;
+    font-weight:400;
+    letter-spacing:-0.01em;
+  }
+  a{color:inherit; text-decoration:none;}
+  img{display:block; max-width:100%;}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 32px;}
+  @media (max-width:640px){ .wrap{padding:0 20px;} }
+
+  /* ---------- horizon rule (signature motif) ---------- */
+  .horizon{
+    height:1px;
+    width:100%;
+    background:linear-gradient(90deg, transparent, var(--gold) 20%, var(--coral) 50%, var(--gold) 80%, transparent);
+    opacity:0.5;
+  }
+
+  /* ---------- nav ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(247,240,228,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 32px;
+    max-width:1120px; margin:0 auto;
+  }
+  .logo{
+    font-family:'Fraunces', serif;
+    font-size:19px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .logo .mark{
+    width:26px; height:26px;
+    border:1px solid var(--coral);
+    border-radius:50%;
+    display:inline-block;
+    position:relative;
+    flex-shrink:0;
+  }
+  .logo .mark::after{
+    content:'';
+    position:absolute; inset:6px;
+    border:1px solid var(--gold);
+    border-radius:50%;
+  }
+  .navlinks{display:flex; gap:36px; font-size:14px; letter-spacing:0.02em;}
+  .navlinks a{opacity:0.75; transition:opacity 0.2s ease;}
+  .navlinks a:hover{opacity:1;}
+  .nav-cta{
+    font-size:13.5px; padding:10px 20px;
+    border:1px solid var(--ink);
+    border-radius:100px;
+    white-space:nowrap;
+  }
+  .nav-cta:hover{background:var(--ink); color:var(--sand);}
+  @media (max-width:800px){ .navlinks{display:none;} }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    padding:96px 32px 0;
+    max-width:1120px; margin:0 auto;
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:56px;
+    align-items:center;
+  }
+  @media (max-width:900px){
+    .hero{grid-template-columns:1fr; padding-top:56px; text-align:left;}
+  }
+  .eyebrow{
+    font-size:13px; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--coral); font-weight:500; margin-bottom:22px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{
+    content:''; width:26px; height:1px; background:var(--coral);
+  }
+  .hero h1{
+    font-size:clamp(38px, 5.4vw, 68px);
+    line-height:1.04;
+    color:var(--deep);
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--coral);
+  }
+  .hero p.lede{
+    font-size:18px; line-height:1.6;
+    color:var(--ink);
+    opacity:0.78;
+    max-width:440px;
+    margin:26px 0 34px;
+  }
+  .hero-ctas{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:15px 28px;
+    border-radius:100px;
+    font-size:14.5px; font-weight:500;
+    transition:transform 0.2s ease, background 0.2s ease;
+  }
+  .btn-primary{background:var(--deep); color:var(--sand);}
+  .btn-primary:hover{transform:translateY(-2px); background:var(--ink);}
+  .btn-ghost{border:1px solid var(--line); color:var(--ink);}
+  .btn-ghost:hover{border-color:var(--ink); transform:translateY(-2px);}
+
+  .hero-stats{
+    display:flex; gap:32px; margin-top:52px;
+    padding-top:28px; border-top:1px solid var(--line);
+    max-width:440px;
+  }
+  .stat b{
+    font-family:'Fraunces', serif; font-size:26px; display:block; color:var(--deep);
+  }
+  .stat span{font-size:12.5px; color:var(--ink); opacity:0.6;}
+
+  /* breath circle — signature element */
+  .breath-wrap{
+    position:relative;
+    display:flex; align-items:center; justify-content:center;
+    aspect-ratio:1;
+    max-width:420px; margin:0 auto;
+  }
+  .breath-photo{
+    width:78%; aspect-ratio:1;
+    border-radius:50%;
+    overflow:hidden;
+    position:relative;
+    z-index:2;
+    box-shadow:0 0 0 1px var(--line);
+  }
+  .breath-photo img{width:100%; height:100%; object-fit:cover;}
+  .ring{
+    position:absolute;
+    border-radius:50%;
+    border:1px solid var(--coral-dim);
+    animation:breathe 6s ease-in-out infinite;
+  }
+  .ring.r1{inset:0; animation-delay:0s;}
+  .ring.r2{inset:-16px; animation-delay:0.4s; border-color:var(--gold);}
+  @keyframes breathe{
+    0%,100%{transform:scale(0.94); opacity:0.35;}
+    50%{transform:scale(1.04); opacity:0.85;}
+  }
+  .breath-label{
+    position:absolute; bottom:-6px; left:50%; transform:translateX(-50%);
+    background:var(--sand);
+    border:1px solid var(--line);
+    padding:7px 16px;
+    border-radius:100px;
+    font-size:12px; letter-spacing:0.04em;
+    color:var(--deep);
+    z-index:3;
+    white-space:nowrap;
+  }
+  @media (prefers-reduced-motion: reduce){
+    .ring{animation:none;}
+  }
+
+  section{padding:88px 0;}
+  .section-head{
+    max-width:560px; margin:0 auto 52px;
+    text-align:center;
+  }
+  .section-head .eyebrow{justify-content:center;}
+  .section-head .eyebrow::before{display:none;}
+  .section-head h2{font-size:clamp(28px, 3.4vw, 40px); color:var(--deep);}
+  .section-head p{margin-top:14px; color:var(--ink); opacity:0.7; font-size:16px; line-height:1.6;}
+
+  /* ---------- practices ---------- */
+  .practices{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    border-radius:16px;
+    overflow:hidden;
+  }
+  @media (max-width:760px){ .practices{grid-template-columns:1fr;} }
+  .practice{
+    background:var(--sand);
+    padding:40px 34px;
+  }
+  .practice .num{
+    font-family:'Fraunces', serif; font-style:italic;
+    color:var(--coral-dim); font-size:15px; display:block; margin-bottom:22px;
+  }
+  .practice h3{font-size:21px; color:var(--deep); margin-bottom:12px;}
+  .practice p{font-size:14.5px; line-height:1.65; opacity:0.72;}
+
+  /* ---------- gallery / about strip ---------- */
+  .about{
+    display:grid; grid-template-columns:0.85fr 1.15fr; gap:64px; align-items:center;
+  }
+  @media (max-width:860px){ .about{grid-template-columns:1fr; gap:36px;} }
+  .about-media{
+    position:relative;
+    border-radius:20px;
+    overflow:hidden;
+    aspect-ratio:4/5;
+  }
+  .about-media img{width:100%; height:100%; object-fit:cover;}
+  .about-copy .eyebrow::before{display:inline-block;}
+  .about-copy h2{font-size:clamp(26px,3.2vw,36px); color:var(--deep); line-height:1.15; margin-bottom:20px;}
+  .about-copy p{font-size:16px; line-height:1.7; opacity:0.76; margin-bottom:16px; max-width:480px;}
+  .badge-row{display:flex; gap:12px; margin-top:26px; flex-wrap:wrap;}
+  .badge{
+    font-size:12.5px; padding:8px 14px;
+    border:1px solid var(--line);
+    border-radius:100px;
+    opacity:0.75;
+  }
+
+  /* ---------- schedule ---------- */
+  .schedule-list{
+    max-width:720px; margin:0 auto;
+    border-top:1px solid var(--line);
+  }
+  .schedule-row{
+    display:grid; grid-template-columns:110px 1fr auto;
+    gap:24px; align-items:center;
+    padding:22px 4px;
+    border-bottom:1px solid var(--line);
+  }
+  @media (max-width:600px){
+    .schedule-row{grid-template-columns:1fr; gap:4px;}
+  }
+  .schedule-row time{
+    font-family:'Fraunces', serif; font-size:16px; color:var(--coral);
+  }
+  .schedule-row .sname{font-size:16.5px; font-weight:500;}
+  .schedule-row .smeta{font-size:13px; opacity:0.55; margin-top:2px;}
+  .schedule-row .stag{
+    font-size:12px; padding:6px 12px; border:1px solid var(--line); border-radius:100px; opacity:0.65; white-space:nowrap;
+  }
+
+  /* ---------- reviews ---------- */
+  .reviews{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:24px;
+  }
+  @media (max-width:860px){ .reviews{grid-template-columns:1fr;} }
+  .review-card{
+    background:var(--sand-dim);
+    border-radius:16px;
+    padding:30px 28px;
+    display:flex; flex-direction:column;
+    gap:18px;
+  }
+  .stars{color:var(--coral); font-size:14px; letter-spacing:2px;}
+  .review-card p{font-size:14.5px; line-height:1.65; opacity:0.85; flex:1;}
+  .reviewer{display:flex; align-items:center; gap:10px; font-size:13.5px;}
+  .reviewer .av{
+    width:32px; height:32px; border-radius:50%;
+    background:var(--deep); color:var(--sand);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces', serif; font-size:13px;
+  }
+  .reviewer .sub{opacity:0.55; font-size:12px;}
+  .rating-banner{
+    display:flex; align-items:center; justify-content:center; gap:14px;
+    margin-bottom:44px; flex-wrap:wrap; text-align:center;
+  }
+  .rating-banner .big{font-family:'Fraunces', serif; font-size:44px; color:var(--deep);}
+
+  /* ---------- location / cta ---------- */
+  .cta-block{
+    background:var(--deep);
+    color:var(--sand);
+    border-radius:24px;
+    padding:64px 48px;
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:48px; align-items:center;
+  }
+  @media (max-width:800px){ .cta-block{grid-template-columns:1fr; padding:44px 28px;} }
+  .cta-block h2{font-size:clamp(26px,3.2vw,38px); line-height:1.15; margin-bottom:16px;}
+  .cta-block p{opacity:0.72; line-height:1.65; margin-bottom:28px; max-width:420px;}
+  .cta-block .btn-primary{background:var(--coral); color:var(--ink);}
+  .cta-block .btn-primary:hover{background:var(--gold);}
+  .cta-block .btn-ghost{border-color:rgba(247,240,228,0.3); color:var(--sand);}
+  .loc-card{
+    background:rgba(247,240,228,0.06);
+    border:1px solid rgba(247,240,228,0.16);
+    border-radius:16px;
+    padding:26px;
+  }
+  .loc-row{display:flex; gap:12px; align-items:flex-start; padding:12px 0; border-bottom:1px solid rgba(247,240,228,0.1);}
+  .loc-row:last-child{border-bottom:none;}
+  .loc-row .lab{font-size:11.5px; text-transform:uppercase; letter-spacing:0.08em; opacity:0.5; width:80px; flex-shrink:0; padding-top:1px;}
+  .loc-row .val{font-size:14.5px; line-height:1.5;}
+  .loc-row .val a{color:var(--coral-dim); border-bottom:1px solid rgba(224,113,79,0.35);}
+
+  /* ---------- footer ---------- */
+  footer{padding:56px 32px 40px;}
+  .foot-inner{
+    max-width:1120px; margin:0 auto;
+    display:flex; justify-content:space-between; align-items:center;
+    flex-wrap:wrap; gap:16px;
+    font-size:13px; opacity:0.55;
+  }
+  .foot-links{display:flex; gap:24px;}
+
+  ::selection{background:var(--coral-dim);}
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo"><span class="mark"></span>Dubai Beach Yoga <span style="opacity:0.5; font-style:italic; font-family:'Fraunces',serif;">&amp; Healing</span></div>
+    <div class="navlinks">
+      <a href="#practices">Practices</a>
+      <a href="#about">About</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#visit">Visit</a>
+    </div>
+    <a class="nav-cta" href="https://wa.me/971507436236" target="_blank" rel="noopener">Book on WhatsApp</a>
+  </nav>
+</header>
+
+<div class="wrap">
+  <section class="hero" style="padding-bottom:80px;">
+    <div>
+      <div class="eyebrow">Zaa'beel Second · DIFC · Dubai</div>
+      <h1>Meet the sunrise<br>on the <em>sand</em>, breathe<br>into <em>stillness</em>.</h1>
+      <p class="lede">Beachside yoga and healing sessions built around the tide, the light, and the horizon — for marathoners, beginners, and everyone rebuilding their calm.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="https://wa.me/971507436236" target="_blank" rel="noopener">Reserve your mat</a>
+        <a class="btn btn-ghost" href="#schedule">See this week's schedule</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>4.8</b><span>Average rating, 13 reviews</span></div>
+        <div class="stat"><b>2 months</b><span>Avg. time to feel the shift</span></div>
+        <div class="stat"><b>Women-owned</b><span>Studio identity on Google</span></div>
+      </div>
+    </div>
+    <div class="breath-wrap">
+      <div class="ring r1"></div>
+      <div class="ring r2"></div>
+      <div class="breath-photo">
+        <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=800&q=80" alt="Yoga session on Dubai beach at sunrise, Burj Al Arab in the background">
+      </div>
+      <div class="breath-label">Inhale · exhale · arrive</div>
+    </div>
+  </section>
+</div>
+
+<div class="horizon"></div>
+
+<div class="wrap">
+  <section id="practices">
+    <div class="section-head">
+      <div class="eyebrow">What we practice</div>
+      <h2>Yoga and healing, side by side</h2>
+      <p>Every session pairs movement with recovery — because strength and stillness were never meant to be separate practices.</p>
+    </div>
+    <div class="practices">
+      <div class="practice">
+        <span class="num">Movement</span>
+        <h3>Beach vinyasa</h3>
+        <p>Flowing sunrise sessions on open sand, built to improve flexibility, strength, and body awareness — a favourite among marathon athletes cross-training between races.</p>
+      </div>
+      <div class="practice">
+        <span class="num">Breath</span>
+        <h3>Pranayama &amp; mindfulness</h3>
+        <p>Guided breathwork for concentration and stress — calming, well-structured sessions led by instructors who understand the nervous system as much as the pose.</p>
+      </div>
+      <div class="practice">
+        <span class="num">Recovery</span>
+        <h3>Healing &amp; restoration</h3>
+        <p>Slower, therapeutic sessions balancing strength work with deep restoration — the reset days that make the rest of your training actually stick.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="wrap">
+  <section id="about">
+    <div class="about">
+      <div class="about-media">
+        <img src="https://images.unsplash.com/photo-1552196563-55cd4e45efb3?w=700&q=80" alt="Group yoga class outdoors on grass">
+      </div>
+      <div class="about-copy">
+        <div class="eyebrow">Why here</div>
+        <h2>Dubai's skyline as a backdrop, not the point.</h2>
+        <p>We chose the beach because a studio has walls and the sea doesn't. Sessions run at sunrise and sunset, when the light is soft and the sand hasn't heated up yet — reading the tide table is part of how we plan the week.</p>
+        <p>Instructors are chosen for depth over polish: people who've spent years with pranayama and therapeutic movement, not just a flashy flow sequence.</p>
+        <div class="badge-row">
+          <span class="badge">Beach location</span>
+          <span class="badge">Knowledgeable instructors</span>
+          <span class="badge">Online options available</span>
+          <span class="badge">All levels welcome</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="wrap">
+  <section id="schedule">
+    <div class="section-head">
+      <div class="eyebrow">This week</div>
+      <h2>Find your session</h2>
+      <p>Saturdays run busiest between 6am and 9am — early bookings hold your spot on the sand.</p>
+    </div>
+    <div class="schedule-list">
+      <div class="schedule-row">
+        <time>6:00 AM</time>
+        <div><div class="sname">Sunrise vinyasa flow</div><div class="smeta">60 min · all levels · beachfront</div></div>
+        <span class="stag">Most booked</span>
+      </div>
+      <div class="schedule-row">
+        <time>7:15 AM</time>
+        <div><div class="sname">Pranayama &amp; breathwork</div><div class="smeta">45 min · beginner friendly</div></div>
+        <span class="stag">Calming</span>
+      </div>
+      <div class="schedule-row">
+        <time>5:30 PM</time>
+        <div><div class="sname">Strength &amp; flexibility flow</div><div class="smeta">60 min · intermediate</div></div>
+        <span class="stag">Athlete favourite</span>
+      </div>
+      <div class="schedule-row">
+        <time>6:45 PM</time>
+        <div><div class="sname">Healing &amp; restoration</div><div class="smeta">50 min · all levels · sunset</div></div>
+        <span class="stag">Recovery</span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="wrap">
+  <section id="reviews">
+    <div class="rating-banner">
+      <span class="big">4.8</span>
+      <div style="text-align:left;">
+        <div class="stars">★★★★★</div>
+        <div style="font-size:13px; opacity:0.6;">from 13 Google reviews</div>
+      </div>
+    </div>
+    <div class="reviews">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>As a marathon athlete, incorporating sessions here into my routine has been one of the best decisions I've made — flexibility, strength, and body awareness all improved.</p>
+        <div class="reviewer"><span class="av">AK</span><div><div>Amit Khanduri</div><div class="sub">5 reviews</div></div></div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>Joined with a goal to lose weight — in just 2 months, I lost 10kg. Energizing, well-structured, and perfectly balanced between strength, flexibility, and mindfulness.</p>
+        <div class="reviewer"><span class="av">HS</span><div><div>Himanshu Sachdeva</div><div class="sub">5 reviews</div></div></div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>I've attended the online classes to improve concentration and manage stress — calming, well-structured, and led by instructors who truly understand the practice.</p>
+        <div class="reviewer"><span class="av">AS</span><div><div>Aniket Singh</div><div class="sub">5 reviews · 5 photos</div></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="wrap">
+  <section id="visit">
+    <div class="cta-block">
+      <div>
+        <div class="eyebrow" style="color:var(--coral-dim);">Come find us</div>
+        <h2>Your first session starts with a message.</h2>
+        <p>Tell us your goals — flexibility, recovery, stress, or training — and we'll match you to the right session on the schedule.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="https://wa.me/971507436236" target="_blank" rel="noopener">Message us on WhatsApp</a>
+          <a class="btn btn-ghost" href="https://maps.app.goo.gl/7SQDoq8WDXb8Bj4u9" target="_blank" rel="noopener">Get directions</a>
+        </div>
+      </div>
+      <div class="loc-card">
+        <div class="loc-row"><span class="lab">Location</span><span class="val">Zaa'beel Second, DIFC, Dubai, United Arab Emirates</span></div>
+        <div class="loc-row"><span class="lab">Hours</span><span class="val">Open today · closes 8:00 PM</span></div>
+        <div class="loc-row"><span class="lab">WhatsApp</span><span class="val"><a href="https://wa.me/971507436236" target="_blank" rel="noopener">+971 50 743 6236</a></span></div>
+        <div class="loc-row"><span class="lab">Plus code</span><span class="val">676H+4C Dubai, UAE</span></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="horizon"></div>
+
+<footer>
+  <div class="foot-inner">
+    <div>© 2026 Dubai Beach Yoga &amp; Healing · Women-owned studio</div>
+    <div class="foot-links">
+      <a href="#about">About</a>
+      <a href="#schedule">Schedule</a>
+      <a href="https://maps.app.goo.gl/7SQDoq8WDXb8Bj4u9" target="_blank" rel="noopener">Find us</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
